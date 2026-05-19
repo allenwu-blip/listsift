@@ -1,0 +1,40 @@
+{
+  "name": "listsift",
+  "version": "0.1.0",
+  "description": "A self-hostable AI dedupe/triage relay for high-volume security & bug mailing lists. Deterministic near-duplicate clustering + validity-ranking + a triaged digest for human triage. Never auto-discards a report. Optional Anthropic LLM layer sharpens validity scoring.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "bin": {
+    "listsift": "bin/listsift.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "listsift": "node bin/listsift.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mailing-list",
+    "dedupe",
+    "deduplication",
+    "triage",
+    "mbox",
+    "maildir",
+    "security",
+    "oss-maintainers",
+    "self-hostable",
+    "near-duplicate"
+  ],
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

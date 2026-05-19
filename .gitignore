@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+# Feedback files contain verbatim (possibly embargoed) security-list mail.
+# Keep them local — never commit.
+FEEDBACK.local.ndjson
+*.local.ndjson

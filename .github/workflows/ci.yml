@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      # No ANTHROPIC_API_KEY and no network are needed or used: the suite
+      # exercises the deterministic core and the FakeScorer exclusively. The
+      # test suite asserts this guarantee about itself (test/no-network.test.js).
+      - run: npm test

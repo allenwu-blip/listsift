@@ -1,0 +1,149 @@
+From dup-bot-1@example.invalid  Mon Jan  6 09:00:01 2026
+From: AI Reporter <reporter1@example.invalid>
+To: security@example.invalid
+Subject: Critical buffer overflow in libfoo parse_header()
+Message-ID: <dup-001@example.invalid>
+Date: Mon, 06 Jan 2026 09:00:01 +0000
+
+Hello team,
+
+I have discovered a critical buffer overflow vulnerability in the libfoo
+library, specifically in the parse_header() function in src/parser.c. When
+a header line longer than 256 bytes is supplied, the fixed stack buffer
+`hdr_buf` is overflowed, leading to memory corruption and potential remote
+code execution. Steps to reproduce: send a crafted message with a 4096-byte
+X-Test header to the parser. This affects libfoo v2.3.0 through v2.4.1.
+
+Regards,
+The Reporter
+
+From dup-bot-2@example.invalid  Mon Jan  6 09:04:12 2026
+From: Another Reporter <reporter2@example.invalid>
+To: security@example.invalid
+Subject: Re: Critical buffer overflow in libfoo parse_header()
+Message-ID: <dup-002@example.invalid>
+Date: Mon, 06 Jan 2026 09:04:12 +0000
+
+Hello team,
+
+I have discovered a critical buffer overflow vulnerability in the libfoo
+library, specifically in the parse_header() function in src/parser.c. When
+a header line longer than 256 bytes is supplied, the fixed stack buffer
+hdr_buf is overflowed, leading to memory corruption and potential remote
+code execution. Steps to reproduce: send a crafted message with a 8192-byte
+X-Test header to the parser. This affects libfoo v2.3.0 through v2.4.1.
+
+Best,
+Someone Else
+
+From dup-bot-3@example.invalid  Mon Jan  6 09:09:55 2026
+From: Third Reporter <reporter3@example.invalid>
+To: security@example.invalid
+Subject: [security] Critical buffer overflow in libfoo parse_header()
+Message-ID: <dup-003@example.invalid>
+Date: Mon, 06 Jan 2026 09:09:55 +0000
+
+Hi,
+
+I have discovered a critical buffer overflow vulnerability in the libfoo
+library, specifically in the parse_header() function in src/parser.c. When
+a header line longer than 256 bytes is supplied, the fixed stack buffer
+hdr_buf is overflowed leading to memory corruption and potential remote code
+execution. Steps to reproduce: send a crafted message with a long X-Test
+header to the parser. This affects libfoo version 2.3.0 through 2.4.1.
+
+Thanks
+
+From dup-bot-4@example.invalid  Mon Jan  6 09:15:30 2026
+From: Fourth Reporter <reporter4@example.invalid>
+To: security@example.invalid
+Subject: critical buffer overflow in libfoo parse_header()
+Message-ID: <dup-004@example.invalid>
+Date: Mon, 06 Jan 2026 09:15:30 +0000
+
+Hello team,
+
+I have discovered a critical buffer overflow vulnerability in the libfoo
+library, specifically in the parse_header() function located in
+src/parser.c. When a header line longer than 256 bytes is supplied the
+fixed stack buffer hdr_buf is overflowed, leading to memory corruption and
+potential remote code execution. Steps to reproduce: send a crafted message
+with a 4096 byte X-Test header. This affects libfoo v2.3.0 to v2.4.1.
+
+Regards
+
+From dup-bot-5@example.invalid  Mon Jan  6 09:21:07 2026
+From: Fifth Reporter <reporter5@example.invalid>
+To: security@example.invalid
+Subject: RE: Critical buffer overflow in libfoo parse_header()
+Message-ID: <dup-005@example.invalid>
+Date: Mon, 06 Jan 2026 09:21:07 +0000
+
+Hello team,
+
+I have discovered a critical buffer overflow vulnerability in the libfoo
+library, specifically in the parse_header() function in src/parser.c. When a
+header line longer than 256 bytes is supplied, the fixed stack buffer hdr_buf
+is overflowed, leading to memory corruption and potential remote code
+execution. Steps to reproduce: send a crafted message with a 16384-byte
+X-Test header to the parser. This affects libfoo v2.3.0 through v2.4.1.
+
+Thank you
+
+From realreporter@example.invalid  Mon Jan  6 11:22:00 2026
+From: Dana Real <dana@realmaintainer.invalid>
+To: security@example.invalid
+Subject: Use-after-free in libbar session_close() under concurrent disconnect
+Message-ID: <real-100@example.invalid>
+Date: Mon, 06 Jan 2026 11:22:00 +0000
+
+While fuzzing libbar 5.1.2 I hit a use-after-free in session_close()
+(src/session.c:412). Two threads racing on disconnect both reach
+session_free(); the second dereferences sess->io after it was freed by the
+first. ASAN trace:
+
+==17431==ERROR: AddressSanitizer: heap-use-after-free on address 0x6020000a
+    #0 0x55f in session_close src/session.c:412
+    #1 0x4a2 in worker_loop src/worker.c:88
+
+Minimal PoC and a draft patch attached. CWE-416. Reproduces ~1/50 runs with
+the included harness on commit 9f3ac11.
+
+From newbie@example.invalid  Mon Jan  6 12:00:00 2026
+From: New Person <newbie@example.invalid>
+To: security@example.invalid
+Subject: Re: Use-after-free in libbar session_close() under concurrent disconnect
+Message-ID: <real-101@example.invalid>
+In-Reply-To: <real-100@example.invalid>
+References: <real-100@example.invalid>
+Date: Mon, 06 Jan 2026 12:00:00 +0000
+
+Confirmed, I can reproduce this on 5.1.2 as well with your harness. +1,
+this is serious. Happy to test a patch.
+
+From vague-ai@example.invalid  Mon Jan  6 13:30:00 2026
+From: Vague Bot <vague@example.invalid>
+To: security@example.invalid
+Subject: SEVERE SECURITY VULNERABILITY - IMMEDIATE ACTION REQUIRED
+Message-ID: <vague-200@example.invalid>
+Date: Mon, 06 Jan 2026 13:30:00 +0000
+
+I hope this message finds you well. I am writing to report a critical
+severity vulnerability in your software that could potentially allow an
+attacker to compromise the system in certain scenarios. This is a major
+exploit and immediate action is required. Thank you for your attention to
+this matter.
+
+From uniquebug@example.invalid  Mon Jan  6 14:45:00 2026
+From: Pat Unique <pat@anothermaintainer.invalid>
+To: security@example.invalid
+Subject: Integer overflow in libbaz alloc_table() size computation
+Message-ID: <unique-300@example.invalid>
+Date: Mon, 06 Jan 2026 14:45:00 +0000
+
+libbaz 1.0.4: alloc_table() computes `n * sizeof(entry)` as a 32-bit int
+before passing to malloc (src/table.c:77). With n >= 0x10000000 on a build
+where sizeof(entry)=16 the multiply wraps, malloc returns a tiny buffer, and
+the subsequent loop writes n entries -> heap overflow. Repro: call
+baz_build_table(0x10000000) from the attached test. Suggested fix: use
+size_t and check for overflow before malloc. CVE request pending.

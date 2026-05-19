@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Quick feedback (no issue needed)"
+    url: "https://github.com/"
+    about: "Prefer zero friction? Add the `listsift-feedback` label to any related issue, or append a line to your local FEEDBACK.md. See FEEDBACK.md."

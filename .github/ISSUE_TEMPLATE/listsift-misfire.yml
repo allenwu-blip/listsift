@@ -1,0 +1,43 @@
+name: "listsift misfire / feedback report"
+description: "Report a clustering miss (two unrelated reports merged, or duplicates NOT collapsed), or a misleading validity rank. Captured verbatim and read exactly as written."
+title: "[misfire] "
+labels: ["listsift-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. listsift is a heuristic tool for a narrow
+        problem and it WILL get clustering/ranking wrong sometimes. Misfire
+        reports are the single most useful input for tuning it.
+
+        **Your description is stored and read exactly as you write it — it is
+        not summarized or paraphrased.** Be as blunt as you like.
+
+        Reminder: listsift never auto-discards a report — every input message
+        appears in the digest, just grouped and ranked. If you believe a
+        message was dropped entirely, that is a bug; please say so explicitly.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Misfire type
+      options:
+        - "False merge — two unrelated reports were put in the same cluster"
+        - "Missed duplicate — obvious duplicates were NOT collapsed"
+        - "Misleading rank — a real/serious report was ranked low (it was still in the digest, just buried)"
+        - "Dropped message — an input message did not appear in the digest at all (this would be a correctness bug)"
+        - "Other / not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened, in your own words
+      description: "Verbatim. Paste the relevant digest section, the message subjects/IDs involved, and your reasoning. Do NOT paste sensitive embargoed vulnerability details into a public issue."
+      placeholder: "Cluster #3 merged a libfoo heap-overflow report with an unrelated libbar build failure because they shared a generic subject..."
+    validations:
+      required: true
+  - type: input
+    id: config
+    attributes:
+      label: Your listsift invocation/config (flags, version, LLM on/off), if relevant
+      placeholder: "listsift digest mailbox.mbox --similarity 0.6 --no-llm, v0.1.0"
